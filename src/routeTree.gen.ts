@@ -13,6 +13,7 @@ import { Route as AuthRouteRouteImport } from './routes/auth/route'
 import { Route as mainRouteRouteImport } from './routes/(main)/route'
 import { Route as mainIndexRouteImport } from './routes/(main)/index'
 import { Route as AuthSigninRouteImport } from './routes/auth/signin'
+import { Route as mainModulesIndexRouteImport } from './routes/(main)/modules/index'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
 
 const AuthRouteRoute = AuthRouteRouteImport.update({
@@ -34,6 +35,11 @@ const AuthSigninRoute = AuthSigninRouteImport.update({
   path: '/signin',
   getParentRoute: () => AuthRouteRoute,
 } as any)
+const mainModulesIndexRoute = mainModulesIndexRouteImport.update({
+  id: '/modules/',
+  path: '/modules/',
+  getParentRoute: () => mainRouteRoute,
+} as any)
 const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
   id: '/api/auth/$',
   path: '/api/auth/$',
@@ -45,12 +51,14 @@ export interface FileRoutesByFullPath {
   '/auth/signin': typeof AuthSigninRoute
   '/': typeof mainIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
+  '/modules/': typeof mainModulesIndexRoute
 }
 export interface FileRoutesByTo {
   '/auth': typeof AuthRouteRouteWithChildren
   '/auth/signin': typeof AuthSigninRoute
   '/': typeof mainIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
+  '/modules': typeof mainModulesIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -59,12 +67,13 @@ export interface FileRoutesById {
   '/auth/signin': typeof AuthSigninRoute
   '/(main)/': typeof mainIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
+  '/(main)/modules/': typeof mainModulesIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/auth' | '/auth/signin' | '/' | '/api/auth/$'
+  fullPaths: '/auth' | '/auth/signin' | '/' | '/api/auth/$' | '/modules/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/auth' | '/auth/signin' | '/' | '/api/auth/$'
+  to: '/auth' | '/auth/signin' | '/' | '/api/auth/$' | '/modules'
   id:
     | '__root__'
     | '/(main)'
@@ -72,6 +81,7 @@ export interface FileRouteTypes {
     | '/auth/signin'
     | '/(main)/'
     | '/api/auth/$'
+    | '/(main)/modules/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -110,6 +120,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthSigninRouteImport
       parentRoute: typeof AuthRouteRoute
     }
+    '/(main)/modules/': {
+      id: '/(main)/modules/'
+      path: '/modules'
+      fullPath: '/modules/'
+      preLoaderRoute: typeof mainModulesIndexRouteImport
+      parentRoute: typeof mainRouteRoute
+    }
     '/api/auth/$': {
       id: '/api/auth/$'
       path: '/api/auth/$'
@@ -122,10 +139,12 @@ declare module '@tanstack/react-router' {
 
 interface mainRouteRouteChildren {
   mainIndexRoute: typeof mainIndexRoute
+  mainModulesIndexRoute: typeof mainModulesIndexRoute
 }
 
 const mainRouteRouteChildren: mainRouteRouteChildren = {
   mainIndexRoute: mainIndexRoute,
+  mainModulesIndexRoute: mainModulesIndexRoute,
 }
 
 const mainRouteRouteWithChildren = mainRouteRoute._addFileChildren(

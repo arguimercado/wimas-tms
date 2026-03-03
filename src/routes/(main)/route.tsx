@@ -25,7 +25,7 @@ export const Route = createFileRoute('/(main)')({
 const navigation = [
   { name: 'Dashboard', href: '/', icon: LayoutDashboard },
   { name: 'Crew', href: '/classes', icon: Users },
-  { name: 'Modules', href: '/builder', icon: BookOpen },
+  { name: 'Modules', href: '/modules', icon: BookOpen },
   { name: 'Instructors', href: '/courses', icon: UserIcon },
   { name: 'Invoices', href: '/invoices', icon: FileText },
   { name: 'My Profile', href: '/profile', icon: User },
